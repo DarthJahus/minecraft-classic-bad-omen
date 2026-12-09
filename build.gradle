@@ -32,7 +32,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-	withSourcesJar()
+	// withSourcesJar()
 	sourceCompatibility = JavaVersion.VERSION_25
 	targetCompatibility = JavaVersion.VERSION_25
 }
@@ -41,4 +41,8 @@ jar {
 	from('LICENSE') {
 		rename { "${it}_${base.archivesName.get()}" }
 	}
+}
+
+tasks.named('jar', Jar).configure {
+	archiveClassifier.set('fabric')
 }
